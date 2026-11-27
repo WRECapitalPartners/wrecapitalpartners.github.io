@@ -1,31 +1,33 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>WRE Capital Partners（WRE）｜全球金融研究與金融科技</title>
 
-<meta name="description" content="WRE Capital Partners（WRE）聚焦全球資產配置、投資研究、科技與成長型產業研究、金融科技應用及投資教育。">
+<meta name="description" content="WRE Capital Partners（WRE）聚焦全球金融市場、資產配置、投資研究、金融科技創新與投資教育，探索國際金融服務的多元發展。">
 
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#10232b">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="WRE Capital Partners（WRE）">
 <meta property="og:description" content="連結全球資本，洞察市場趨勢，以專業研究與科技創新，開創金融服務的更多可能。">
+<meta property="og:image" content="wre-banner.png">
 
 <style>
 :root {
-    --ink: #101b22;
-    --navy: #101e28;
+    --navy: #10232b;
     --green: #164b3e;
-    --green2: #24735d;
+    --green-light: #24735d;
     --gold: #c9aa6a;
     --cream: #f5f3ed;
+    --white: #ffffff;
+    --text: #263b35;
     --muted: #68746f;
-    --white: #fff;
 }
 
 * {
@@ -34,15 +36,16 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
     margin: 0;
     background: #f6f7f4;
-    color: #182720;
-    font-family: Inter, "Noto Sans TC",
-    "Microsoft JhengHei", Arial, sans-serif;
-    line-height: 1.8;
+    color: var(--text);
+    font-family: "Noto Sans TC", "Microsoft JhengHei",
+                 Arial, sans-serif;
+    line-height: 1.85;
 }
 
 a {
@@ -50,23 +53,28 @@ a {
     text-decoration: none;
 }
 
+img {
+    max-width: 100%;
+}
+
 .wrap {
     width: min(1160px, calc(100% - 48px));
     margin: auto;
 }
 
+/* Navigation */
+
 .top {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(13,28,35,.96);
+    z-index: 100;
+    background: rgba(13, 28, 35, .97);
     backdrop-filter: blur(12px);
-    color: white;
-    border-bottom: 1px solid #ffffff18;
+    border-bottom: 1px solid rgba(255,255,255,.1);
 }
 
 .nav {
-    height: 76px;
+    min-height: 76px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -74,138 +82,61 @@ a {
 }
 
 .brand {
-    font-size: 18px;
+    color: white;
+    font-size: 19px;
     font-weight: 750;
     letter-spacing: .02em;
+    white-space: nowrap;
 }
 
 .brand small {
     display: block;
     font-size: 9px;
-    letter-spacing: .24em;
-    color: #d1b87f;
+    letter-spacing: .22em;
+    color: var(--gold);
     font-weight: 500;
 }
 
 .links {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 24px;
     font-size: 12px;
     color: #d9e0dc;
 }
 
+.links a {
+    transition: color .2s;
+}
+
 .links a:hover {
-    color: #d8bd80;
+    color: var(--gold);
 }
 
-.hero {
-    position: relative;
+/* Banner */
+
+.hero-banner {
+    width: 100%;
     overflow: hidden;
-    background: radial-gradient(
-        ellipse at 78% 30%,
-        #245a4a 0,
-        #16372f 33%,
-        #0d1b24 74%
-    );
-    color: white;
-    min-height: 570px;
-    display: flex;
-    align-items: center;
+    background: var(--navy);
 }
 
-.hero:before {
-    content: "";
-    position: absolute;
-    width: 620px;
-    height: 620px;
-    border: 1px solid #c7aa6a42;
-    border-radius: 50%;
-    right: -80px;
-    top: -130px;
-    box-shadow:
-        0 0 0 45px #c7aa6a0a,
-        0 0 0 95px #c7aa6a08;
+.hero-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }
 
-.hero:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(#ffffff08 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(90deg, transparent, #000);
-}
-
-.hero-inner {
-    position: relative;
-    z-index: 1;
-    padding: 100px 0;
-    max-width: 760px;
-}
-
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: .25em;
-    color: #d9bf83;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    font-size: clamp(36px, 5.2vw, 64px);
-    line-height: 1.18;
-    letter-spacing: .01em;
-    margin: 20px 0;
-}
-
-.hero h2 {
-    font-size: clamp(23px, 3vw, 34px);
-    font-weight: 500;
-    margin: 0;
-    color: #e5d6b5;
-}
-
-.hero p {
-    max-width: 660px;
-    color: #d8e2dc;
-    font-size: 17px;
-}
-
-.hero .line {
-    width: 70px;
-    height: 3px;
-    background: var(--gold);
-    margin: 28px 0;
-}
-
-.actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.btn {
-    padding: 11px 20px;
-    border: 1px solid #c9aa6a;
-    color: #f3e5c6;
-    font-size: 12px;
-    letter-spacing: .08em;
-}
-
-.btn.primary {
-    background: #c9aa6a;
-    color: #14231f;
-}
+/* Sections */
 
 .section {
     padding: 88px 0;
 }
 
 .section.dark {
-    background: #10232b;
-    color: #f5f5ee;
+    background: var(--navy);
+    color: var(--white);
 }
 
 .section.cream {
@@ -221,9 +152,9 @@ a {
 
 .heading {
     font-size: clamp(26px, 3vw, 38px);
-    line-height: 1.35;
-    margin: 10px 0 22px;
-    color: #173d32;
+    line-height: 1.4;
+    margin: 12px 0 22px;
+    color: var(--green);
 }
 
 .dark .heading {
@@ -240,6 +171,8 @@ a {
     color: #c5d0ca;
 }
 
+/* About */
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -248,57 +181,65 @@ a {
 }
 
 .statbox {
-    border-left: 1px solid var(--gold);
+    border-left: 2px solid var(--gold);
     padding: 8px 0 8px 28px;
-    margin-top: 16px;
+    margin: 18px 0;
 }
 
 .statbox strong {
-    font-size: 24px;
+    font-size: 23px;
     color: #bd9d60;
     display: block;
 }
 
 .statbox span {
-    font-size: 12px;
+    font-size: 13px;
     color: #738078;
 }
+
+/* Business cards */
 
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 20px;
     margin-top: 38px;
 }
 
 .card {
     background: white;
-    padding: 28px;
+    padding: 30px;
     border: 1px solid #e2e5df;
-    min-height: 210px;
+    min-height: 215px;
     position: relative;
+    transition: transform .25s, box-shadow .25s;
 }
 
-.card:before {
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.07);
+}
+
+.card::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-    width: 42px;
+    width: 45px;
     height: 3px;
     background: var(--gold);
 }
 
 .num {
-    font-size: 11px;
+    font-size: 10px;
     color: #a98a51;
     letter-spacing: .15em;
 }
 
 .card h3 {
     font-size: 19px;
-    color: #183e33;
-    margin: 17px 0 10px;
+    color: var(--green);
+    margin: 18px 0 10px;
 }
 
 .card p {
@@ -307,21 +248,21 @@ a {
     margin: 0;
 }
 
+/* Research */
+
 .research-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 52px;
+    gap: 55px;
     align-items: center;
 }
 
 .research-list {
-    display: grid;
-    gap: 0;
-    margin-top: 24px;
+    margin-top: 25px;
 }
 
 .research-item {
-    padding: 16px 0;
+    padding: 17px 0;
     border-bottom: 1px solid #ffffff24;
 }
 
@@ -338,20 +279,22 @@ a {
 
 .quote-panel {
     background: #173d33;
-    padding: 38px;
+    padding: 40px;
     border: 1px solid #c9aa6a55;
     color: #e9e8dc;
 }
 
 .quote-panel .big {
-    font-size: clamp(25px, 3vw, 39px);
-    line-height: 1.45;
+    font-size: clamp(27px, 3vw, 40px);
+    line-height: 1.6;
     color: #f1e5c8;
 }
 
 .quote-panel small {
     color: #c4d1c9;
 }
+
+/* Leadership */
 
 .person {
     display: grid;
@@ -367,19 +310,21 @@ a {
 .portrait img {
     width: 100%;
     display: block;
+    object-fit: cover;
     box-shadow: 18px 18px 0 #d2bd8c;
 }
 
 .person-copy h2 {
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: clamp(36px, 4vw, 49px);
     margin: 8px 0 0;
-    color: #173d33;
+    color: var(--green);
 }
 
 .role {
     color: #a18249;
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: .12em;
+    margin-bottom: 25px;
 }
 
 .person-copy p {
@@ -390,16 +335,18 @@ a {
 .person-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
+    gap: 9px;
+    margin-top: 23px;
 }
 
 .tag {
     font-size: 11px;
-    padding: 6px 11px;
+    padding: 7px 13px;
     border: 1px solid #d8dcd4;
     color: #4b655a;
 }
+
+/* Vision */
 
 .event {
     display: grid;
@@ -410,7 +357,7 @@ a {
 
 .event-number {
     font-size: 68px;
-    font-weight: 700;
+    font-weight: 750;
     line-height: 1;
     color: #d2b77e;
 }
@@ -422,10 +369,12 @@ a {
     font-size: 13px;
 }
 
+/* Footer */
+
 .footer {
     background: #0b171e;
     color: #b9c4be;
-    padding: 42px 0;
+    padding: 45px 0;
     font-size: 12px;
 }
 
@@ -438,19 +387,23 @@ a {
 
 .footer strong {
     color: #f3e5c6;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .disclaimer {
-    max-width: 760px;
+    max-width: 800px;
     color: #82918a;
     font-size: 11px;
-    margin-top: 18px;
+    margin-top: 20px;
 }
 
-@media(max-width:800px) {
+/* Mobile */
+
+@media (max-width: 850px) {
+
     .links {
-        display: none;
+        gap: 13px;
+        font-size: 11px;
     }
 
     .about-grid,
@@ -458,49 +411,47 @@ a {
     .person,
     .event {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 35px;
     }
 
     .cards {
         grid-template-columns: 1fr 1fr;
     }
 
-    .hero {
-        min-height: 500px;
-    }
-
-    .hero-inner {
-        padding: 75px 0;
-    }
-
     .portrait {
-        max-width: 480px;
+        max-width: 520px;
     }
 
     .section {
-        padding: 65px 0;
+        padding: 68px 0;
     }
 }
 
-@media(max-width:520px) {
-    .wrap {
-        width: min(100% - 34px, 1160px);
-    }
+@media (max-width: 600px) {
 
-    .cards {
-        grid-template-columns: 1fr;
+    .wrap {
+        width: calc(100% - 34px);
     }
 
     .nav {
-        height: 66px;
+        min-height: 66px;
     }
 
     .brand {
         font-size: 15px;
     }
 
-    .hero p {
-        font-size: 15px;
+    .links {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-banner img {
+        width: 100%;
+        height: auto;
     }
 
     .section {
@@ -510,343 +461,375 @@ a {
     .quote-panel {
         padding: 25px;
     }
+
+    .event-number {
+        font-size: 55px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- Navigation -->
+
 <header class="top">
-<div class="wrap nav">
+    <div class="wrap nav">
 
-<a class="brand" href="#home">
-WRE Capital Partners（WRE）
-<small>GLOBAL FINANCIAL PERSPECTIVE</small>
-</a>
+        <a class="brand" href="#home">
+            WRE Capital Partners（WRE）
+            <small>GLOBAL FINANCIAL PERSPECTIVE</small>
+        </a>
 
-<nav class="links">
-<a href="#about">關於 WRE</a>
-<a href="#business">核心業務</a>
-<a href="#research">研究方向</a>
-<a href="#leadership">核心人物</a>
-<a href="#vision">企業願景</a>
-</nav>
+        <nav class="links">
+            <a href="#about">關於 WRE</a>
+            <a href="#business">核心業務</a>
+            <a href="#research">研究方向</a>
+            <a href="#leadership">核心人物</a>
+            <a href="#vision">企業願景</a>
+        </nav>
 
-</div>
+    </div>
 </header>
 
-<section class="hero" id="home">
-<div class="wrap">
-<div class="hero-inner">
+<!-- Homepage Banner -->
 
-<div class="eyebrow">GLOBAL FINANCIAL PERSPECTIVE</div>
-
-<h1>WRE Capital Partners（WRE）</h1>
-
-<h2>連結全球資本，洞察市場趨勢</h2>
-
-<div class="line"></div>
-
-<p>
-以專業研究、投資紀律與科技創新為發展理念，
-關注全球金融市場、資產配置及新興產業趨勢，
-探索金融服務的更多可能。
-</p>
-
-<div class="actions">
-<a class="btn primary" href="#about">認識 WRE</a>
-<a class="btn" href="#leadership">認識首席財富顧問</a>
-</div>
-
-</div>
-</div>
+<section class="hero-banner" id="home">
+    <img
+        src="wre-banner.png"
+        alt="WRE Capital Partners（WRE）品牌形象：跨越市場邊界，拓展投資視野"
+        fetchpriority="high">
 </section>
 
 <main>
 
+<!-- About WRE -->
+
 <section class="section" id="about">
-<div class="wrap about-grid">
+    <div class="wrap about-grid">
 
-<div>
-<div class="kicker">ABOUT WRE</div>
+        <div>
+            <div class="kicker">ABOUT WRE</div>
 
-<h2 class="heading">關於 WRE Capital Partners（WRE）</h2>
+            <h2 class="heading">
+                關於 WRE Capital Partners（WRE）
+            </h2>
 
-<p class="lead">
-WRE Capital Partners（WRE）以全球金融市場為核心，
-結合金融科技、投資研究與資產管理理念，
-持續關注全球經濟環境、資本市場變化及產業發展趨勢。
-</p>
+            <p class="lead">
+                WRE Capital Partners（WRE）以全球金融市場為核心，
+                結合金融科技、投資研究與資產管理理念，
+                持續關注全球經濟環境、資本市場變化及產業發展趨勢。
+            </p>
 
-<p>
-WRE 將專業研究、數據分析與風險控管視為建立長期投資價值的重要基礎，
-並關注人工智能、大數據分析及區塊鏈等技術在市場研究、
-投資分析與風險管理中的應用。
-</p>
-</div>
+            <p>
+                WRE 將專業研究、數據分析與風險控管視為建立
+                長期投資價值的重要基礎，並關注人工智能、
+                大數據分析及區塊鏈等技術在市場研究、
+                投資分析與風險管理中的應用。
+            </p>
+        </div>
 
-<div>
-<div class="statbox">
-<strong>全球市場研究</strong>
-<span>關注主要國際金融市場與產業發展</span>
-</div>
+        <div>
 
-<div class="statbox">
-<strong>研究 × 科技</strong>
-<span>探索金融科技與資產管理理念的結合</span>
-</div>
+            <div class="statbox">
+                <strong>全球市場研究</strong>
+                <span>關注主要國際金融市場與產業發展</span>
+            </div>
 
-<div class="statbox">
-<strong>長期價值</strong>
-<span>重視投資紀律、風險管理與專業交流</span>
-</div>
-</div>
+            <div class="statbox">
+                <strong>研究 × 科技</strong>
+                <span>探索金融科技與資產管理理念的結合</span>
+            </div>
 
-</div>
+            <div class="statbox">
+                <strong>長期價值</strong>
+                <span>重視投資紀律、風險管理與專業交流</span>
+            </div>
+
+        </div>
+    </div>
 </section>
+
+<!-- Core Business -->
 
 <section class="section cream" id="business">
-<div class="wrap">
+    <div class="wrap">
 
-<div class="kicker">CORE BUSINESS</div>
-<h2 class="heading">五大核心業務方向</h2>
+        <div class="kicker">CORE BUSINESS</div>
 
-<p class="lead">
-以市場研究為基礎，連結產業趨勢、金融科技與專業教育，
-建立多元化的研究及發展架構。
-</p>
+        <h2 class="heading">五大核心業務方向</h2>
 
-<div class="cards">
+        <p class="lead">
+            以市場研究為基礎，連結產業趨勢、金融科技與專業教育，
+            建立多元化的研究及發展架構。
+        </p>
 
-<article class="card">
-<div class="num">01 / GLOBAL ALLOCATION</div>
-<h3>全球資產配置與投資研究</h3>
-<p>
-透過總體經濟分析、企業基本面研究、產業趨勢及市場資金流向觀察，
-研究不同市場的投資環境與多元資產配置。
-</p>
-</article>
+        <div class="cards">
 
-<article class="card">
-<div class="num">02 / GROWTH INDUSTRIES</div>
-<h3>科技與成長型產業研究</h3>
-<p>
-關注人工智能、半導體、電子製造、雲端運算及金融科技，
-追蹤技術演進、企業營運與全球供應鏈變化。
-</p>
-</article>
+            <article class="card">
+                <div class="num">01 / GLOBAL ALLOCATION</div>
+                <h3>全球資產配置與投資研究</h3>
+                <p>
+                    透過總體經濟分析、企業基本面研究、
+                    產業趨勢及市場資金流向觀察，
+                    研究不同市場的投資環境與多元資產配置。
+                </p>
+            </article>
 
-<article class="card">
-<div class="num">03 / PRIVATE & INNOVATION</div>
-<h3>一級市場與創新項目研究</h3>
-<p>
-關注 Pre-IPO、IPO、IEO 及私人股權等領域，
-研究創新企業的商業模式、發展潛力與市場環境。
-</p>
-</article>
+            <article class="card">
+                <div class="num">02 / GROWTH INDUSTRIES</div>
+                <h3>科技與成長型產業研究</h3>
+                <p>
+                    關注人工智能、半導體、電子製造、
+                    雲端運算及金融科技，追蹤技術演進、
+                    企業營運與全球供應鏈變化。
+                </p>
+            </article>
 
-<article class="card">
-<div class="num">04 / FINANCIAL TECHNOLOGY</div>
-<h3>金融科技與數據分析</h3>
-<p>
-探索人工智能、大數據及區塊鏈在智能化市場分析、
-數據整合、投資研究與風險管理工具中的應用。
-</p>
-</article>
+            <article class="card">
+                <div class="num">03 / PRIVATE & INNOVATION</div>
+                <h3>一級市場與創新項目研究</h3>
+                <p>
+                    關注 Pre-IPO、IPO、IEO 及私人股權等領域，
+                    研究創新企業的商業模式、發展潛力與市場環境。
+                </p>
+            </article>
 
-<article class="card">
-<div class="num">05 / EDUCATION & EXCHANGE</div>
-<h3>投資教育與專業交流</h3>
-<p>
-透過線上課程、市場研究報告、投資策略分享及專業交流活動，
-推動金融知識普及與專業人才培養。
-</p>
-</article>
+            <article class="card">
+                <div class="num">04 / FINANCIAL TECHNOLOGY</div>
+                <h3>金融科技與數據分析</h3>
+                <p>
+                    探索人工智能、大數據及區塊鏈在智能化市場分析、
+                    數據整合、投資研究與風險管理工具中的應用。
+                </p>
+            </article>
 
-<article class="card">
-<div class="num">OUR APPROACH</div>
-<h3>研究與專業理念</h3>
-<p>
-將市場資訊、產業研究與風險意識相互結合，
-鼓勵以系統性方法理解市場及不同投資策略的運作邏輯。
-</p>
-</article>
+            <article class="card">
+                <div class="num">05 / EDUCATION & EXCHANGE</div>
+                <h3>投資教育與專業交流</h3>
+                <p>
+                    透過線上課程、市場研究報告、
+                    投資策略分享及專業交流活動，
+                    推動金融知識普及與專業人才培養。
+                </p>
+            </article>
 
-</div>
-</div>
+            <article class="card">
+                <div class="num">OUR APPROACH</div>
+                <h3>研究與專業理念</h3>
+                <p>
+                    將市場資訊、產業研究與風險意識相互結合，
+                    鼓勵以系統性方法理解市場及不同投資策略的運作邏輯。
+                </p>
+            </article>
+
+        </div>
+    </div>
 </section>
+
+<!-- Research -->
 
 <section class="section dark" id="research">
-<div class="wrap research-grid">
+    <div class="wrap research-grid">
 
-<div>
-<div class="kicker">RESEARCH PERSPECTIVES</div>
+        <div>
 
-<h2 class="heading">
-從市場脈動<br>
-理解長期趨勢
-</h2>
+            <div class="kicker">RESEARCH PERSPECTIVES</div>
 
-<p class="lead">
-WRE 關注總體經濟、企業基本面與科技產業的變化，
-並探索數據工具如何支援更有系統的研究流程。
-</p>
+            <h2 class="heading">
+                從市場脈動<br>
+                理解長期趨勢
+            </h2>
 
-<div class="research-list">
+            <p class="lead">
+                WRE 關注總體經濟、企業基本面與科技產業的變化，
+                並探索數據工具如何支援更有系統的研究流程。
+            </p>
 
-<div class="research-item">
-<b>全球金融市場</b>
-<span>美國、亞洲及其他主要市場的經濟與資本市場變化。</span>
-</div>
+            <div class="research-list">
 
-<div class="research-item">
-<b>科技產業趨勢</b>
-<span>人工智能、半導體、電子製造與雲端運算。</span>
-</div>
+                <div class="research-item">
+                    <b>全球金融市場</b>
+                    <span>
+                        美國、亞洲及其他主要市場的經濟與資本市場變化。
+                    </span>
+                </div>
 
-<div class="research-item">
-<b>投資策略與風險觀念</b>
-<span>企業價值、資產配置、投資紀律及風險管理。</span>
-</div>
+                <div class="research-item">
+                    <b>科技產業趨勢</b>
+                    <span>
+                        人工智能、半導體、電子製造與雲端運算。
+                    </span>
+                </div>
 
-</div>
-</div>
+                <div class="research-item">
+                    <b>投資策略與風險觀念</b>
+                    <span>
+                        企業價值、資產配置、投資紀律及風險管理。
+                    </span>
+                </div>
 
-<div class="quote-panel">
-<div class="kicker">OUR PRINCIPLES</div>
-<p class="big">
-專業研究<br>
-投資紀律<br>
-風險管理<br>
-持續創新
-</p>
-<small>以研究與科技探索金融服務的更多可能。</small>
-</div>
+            </div>
+        </div>
 
-</div>
+        <div class="quote-panel">
+
+            <div class="kicker">OUR PRINCIPLES</div>
+
+            <p class="big">
+                專業研究<br>
+                投資紀律<br>
+                風險管理<br>
+                持續創新
+            </p>
+
+            <small>
+                以研究與科技探索金融服務的更多可能。
+            </small>
+
+        </div>
+    </div>
 </section>
+
+<!-- Leadership -->
 
 <section class="section" id="leadership">
-<div class="wrap person">
+    <div class="wrap person">
 
-<div class="portrait">
-<img
-src="assets/huang-zong-da.png"
-alt="黃宗達，WRE Capital Partners 首席財富顧問">
-</div>
+        <div class="portrait">
+            <img
+                src="huang-zong-da.png"
+                alt="黃宗達，WRE Capital Partners 首席財富顧問"
+                loading="lazy">
+        </div>
 
-<div class="person-copy">
+        <div class="person-copy">
 
-<div class="kicker">LEADERSHIP</div>
+            <div class="kicker">LEADERSHIP</div>
 
-<h2>黃宗達</h2>
+            <h2>黃宗達</h2>
 
-<div class="role">首席財富顧問</div>
+            <div class="role">首席財富顧問</div>
 
-<p>
-黃宗達的專業方向涵蓋價值投資、企業研究、
-全球資產配置及風險管理。其投資理念重視企業基本面、
-現金流、資產配置與長期複利，
-並關注不同市場週期中的投資組合穩定性。
-</p>
+            <p>
+                黃宗達的專業方向涵蓋價值投資、企業研究、
+                全球資產配置及風險管理。其投資理念重視
+                企業基本面、現金流、資產配置與長期複利，
+                並關注不同市場週期中的投資組合穩定性。
+            </p>
 
-<p>
-黃宗達曾於摩根士丹利及高盛從事投資研究與資產配置相關工作，
-並自 2022 年起擔任 WRE Capital Partners（WRE）首席財富顧問。
-</p>
+            <p>
+                黃宗達曾於摩根士丹利及高盛從事投資研究
+                與資產配置相關工作，並自 2022 年起擔任
+                WRE Capital Partners（WRE）首席財富顧問。
+            </p>
 
-<div class="person-tags">
-<span class="tag">價值投資</span>
-<span class="tag">全球資產配置</span>
-<span class="tag">風險管理</span>
-<span class="tag">長期財富管理</span>
-</div>
+            <div class="person-tags">
+                <span class="tag">價值投資</span>
+                <span class="tag">全球資產配置</span>
+                <span class="tag">風險管理</span>
+                <span class="tag">長期財富管理</span>
+            </div>
 
-</div>
-</div>
+        </div>
+    </div>
 </section>
+
+<!-- Vision -->
 
 <section class="section dark" id="vision">
-<div class="wrap event">
+    <div class="wrap event">
 
-<div>
-<div class="kicker">VISION & DEVELOPMENT</div>
+        <div>
 
-<h2 class="heading">企業願景與未來發展</h2>
+            <div class="kicker">VISION & DEVELOPMENT</div>
 
-<p class="lead">
-WRE 期望建立結合金融科技、專業投資研究、
-人才培養與國際資源整合的金融服務平台，
-持續探索跨市場資訊交流與資源整合的發展方向。
-</p>
+            <h2 class="heading">
+                企業願景與未來發展
+            </h2>
 
-<p style="color:#c5d0ca">
-WRE 以新台幣 100 億元為規模目標推動基金發展計畫，
-並透過「百億基金 PK 賽」等專業交流活動，
-展示不同投資理念與策略體系，發掘專業人才。
-</p>
-</div>
+            <p class="lead">
+                WRE 期望建立結合金融科技、專業投資研究、
+                人才培養與國際資源整合的金融服務平台，
+                持續探索跨市場資訊交流與資源整合的發展方向。
+            </p>
 
-<div class="event">
-<div>
-<div class="event-number">100億</div>
-<div style="color:#e4d4ad;font-size:13px">
-新台幣基金發展規模目標
-</div>
-</div>
+            <p style="color:#c5d0ca">
+                WRE 以新台幣 100 億元為規模目標推動基金發展計畫，
+                並透過「百億基金 PK 賽」等專業交流活動，
+                展示不同投資理念與策略體系，發掘專業人才。
+            </p>
 
-<div class="event-note">
-基金發展以新台幣 100 億元為規模目標，
-並結合專業交流與投資人才培養推動相關計畫。
-</div>
-</div>
+        </div>
 
-</div>
+        <div class="event">
+
+            <div>
+                <div class="event-number">100億</div>
+
+                <div style="color:#e4d4ad;font-size:13px">
+                    新台幣基金發展規模目標
+                </div>
+            </div>
+
+            <div class="event-note">
+                基金發展以新台幣 100 億元為規模目標，
+                並結合專業交流與投資人才培養推動相關計畫。
+            </div>
+
+        </div>
+    </div>
 </section>
 
+<!-- Closing -->
+
 <section class="section cream">
-<div class="wrap">
+    <div class="wrap">
 
-<div class="kicker">OUR VISION</div>
+        <div class="kicker">OUR VISION</div>
 
-<h2 class="heading">
-以專業與創新，探索金融服務的更多可能
-</h2>
+        <h2 class="heading">
+            以專業與創新，探索金融服務的更多可能
+        </h2>
 
-<p class="lead">
-連結全球資本，洞察市場趨勢，
-以專業研究與科技創新，開創金融服務的更多可能。
-</p>
+        <p class="lead">
+            連結全球資本，洞察市場趨勢，
+            以專業研究與科技創新，開創金融服務的更多可能。
+        </p>
 
-</div>
+    </div>
 </section>
 
 </main>
 
+<!-- Footer -->
+
 <footer class="footer">
-<div class="wrap">
+    <div class="wrap">
 
-<div class="footer-row">
+        <div class="footer-row">
 
-<div>
-<strong>WRE Capital Partners（WRE）</strong>
-<div>全球金融研究 · 資產配置 · 金融科技</div>
-</div>
+            <div>
+                <strong>WRE Capital Partners（WRE）</strong>
+                <div>全球金融研究 · 資產配置 · 金融科技</div>
+            </div>
 
-<div>品牌介紹與研究方向</div>
+            <div>
+                品牌介紹與研究方向
+            </div>
 
-</div>
+        </div>
 
-<p class="disclaimer">
-本網站內容僅供一般資訊與教育用途，
-不構成任何金融或投資建議。
-</p>
+        <p class="disclaimer">
+            本網站內容僅供一般資訊與教育用途，
+            不構成任何金融或投資建議。
+        </p>
 
-<p class="disclaimer">
-© WRE Capital Partners（WRE）
-</p>
+        <p class="disclaimer">
+            © WRE Capital Partners（WRE）
+        </p>
 
-</div>
+    </div>
 </footer>
 
 </body>
